@@ -14,4 +14,8 @@
 #define RSS(board) REG(board, REG_SS)
 #define RDS(board) REG(board, REG_DS)
 
-extern const void (*insts[256])(BoardData*);
+#define ERR_IREG_ACC 1
+#define ERR_IRAM_ACC 2
+
+void dump_regs(BoardData *board);
+int run_inst(BoardData *board);

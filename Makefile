@@ -3,7 +3,7 @@ BUILD_DIR := build
 EXEC_NAME := tytan
 CC := gcc
 
-RUNF := -ram 16K
+RUNF := -ram 1K
 
 SRCCF := $(wildcard $(SRC_DIR)/*.c)
 SRCHF := $(wildcard $(SRC_DIR)/*.h)

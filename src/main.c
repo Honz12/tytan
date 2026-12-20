@@ -22,6 +22,8 @@ void reset_board(BoardData *board) {
 		board->ports[i].data = NULL;
 		board->ports[i].data_size = 0;
 	}
+
+	board->err_code = 0;
 }
 
 uint64_t size_str_to_uint64(char *str) {
@@ -76,7 +78,12 @@ int run(BoardData *board, int mipt) {
 	
 	while (running) {
 		for (int i = 0; i < mipt; i++) {
+			int rcode = run_inst(board);
 			
+			if (rcode) {
+				printf("Failed instruction with rcode %d!\n", rcode);
+				running = false;
+			}
 		}
 	}
 	return 0;
@@ -138,6 +145,9 @@ int main(int argc, char **argv) {
 	}
 	
 	lf("Board initialization done.\n");
+	
+	run(&board, 1);
+	dump_regs(&board);
 	
 	// EXIT
 	
